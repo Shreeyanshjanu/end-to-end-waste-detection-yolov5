@@ -1,0 +1,9 @@
+artifacts/
+data/
+*.zip
+*.pt
+*.onnx
+__pycache__/
+*.pyc
+.env
+ai_env/
