@@ -1,0 +1,16 @@
+[ 2026-03-31 14:56:42,726 ] root - INFO - Entered the start_data_ingestion method of TrainPipeline class
+[ 2026-03-31 14:56:42,726 ] root - INFO - Getting the data from URL
+[ 2026-03-31 14:56:42,726 ] root - INFO - Entered initiate_data_ingestion method of Data_Ingestion class
+[ 2026-03-31 14:56:42,726 ] root - INFO - Downloading data from https://drive.google.com/file/d/1qhUTpRh5x2nLE03KRj2iwFkO9w4xV-zo/view?usp=drive_link into file artifacts\03_31_2026_14_56_42\data_ingestion\data.zip
+[ 2026-03-31 14:56:48,916 ] root - INFO - Downloaded data from https://drive.google.com/file/d/1qhUTpRh5x2nLE03KRj2iwFkO9w4xV-zo/view?usp=drive_link into file artifacts\03_31_2026_14_56_42\data_ingestion\data.zip
+[ 2026-03-31 14:56:50,755 ] root - INFO - Extracting zip file: artifacts\03_31_2026_14_56_42\data_ingestion\data.zip into dir: artifacts\03_31_2026_14_56_42\data_ingestion\feature_store
+[ 2026-03-31 14:56:50,755 ] root - INFO - Exited initiate_data_ingestion method of Data_Ingestion class
+[ 2026-03-31 14:56:50,755 ] root - INFO - Data ingestion artifact: DataIngestionArtifact(data_zip_file_path='artifacts\\03_31_2026_14_56_42\\data_ingestion\\data.zip', feature_store_path='artifacts\\03_31_2026_14_56_42\\data_ingestion\\feature_store')
+[ 2026-03-31 14:56:50,755 ] root - INFO - Got the data from URL
+[ 2026-03-31 14:56:50,755 ] root - INFO - Exited the start_data_ingestion method of TrainPipeline class
+[ 2026-03-31 14:56:50,755 ] root - INFO - Entered the start_data_validation method of TrainPipeline class
+[ 2026-03-31 14:56:50,755 ] root - INFO - Entered initiate_data_validation method of DataValidation class
+[ 2026-03-31 14:56:50,762 ] root - INFO - Exited initiate_data_validation method of DataValidation class
+[ 2026-03-31 14:56:50,762 ] root - INFO - Data validation artifact: DataValidationArtifact(validation_status=True)
+[ 2026-03-31 14:56:50,786 ] root - INFO - Performed the data validation operation
+[ 2026-03-31 14:56:50,786 ] root - INFO - Exited the start_data_validation method of TrainPipeline class
