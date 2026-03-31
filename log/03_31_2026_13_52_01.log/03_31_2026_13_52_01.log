@@ -1,0 +1,10 @@
+[ 2026-03-31 13:52:01,945 ] root - INFO - Entered the start_data_ingestion method of TrainPipeline class
+[ 2026-03-31 13:52:01,945 ] root - INFO - Getting the data from URL
+[ 2026-03-31 13:52:01,945 ] root - INFO - Entered initiate_data_ingestion method of Data_Ingestion class
+[ 2026-03-31 13:52:01,945 ] root - INFO - Downloading data from https://drive.google.com/file/d/1qhUTpRh5x2nLE03KRj2iwFkO9w4xV-zo/view?usp=drive_link into file artifacts\03_31_2026_13_52_01\data_ingestion\data.zip
+[ 2026-03-31 13:52:08,724 ] root - INFO - Downloaded data from https://drive.google.com/file/d/1qhUTpRh5x2nLE03KRj2iwFkO9w4xV-zo/view?usp=drive_link into file artifacts\03_31_2026_13_52_01\data_ingestion\data.zip
+[ 2026-03-31 13:52:10,474 ] root - INFO - Extracting zip file: artifacts\03_31_2026_13_52_01\data_ingestion\data.zip into dir: artifacts\03_31_2026_13_52_01\data_ingestion\feature_store
+[ 2026-03-31 13:52:10,474 ] root - INFO - Exited initiate_data_ingestion method of Data_Ingestion class
+[ 2026-03-31 13:52:10,474 ] root - INFO - Data ingestion artifact: DataIngestionArtifact(data_zip_file_path='artifacts\\03_31_2026_13_52_01\\data_ingestion\\data.zip', feature_store_path='artifacts\\03_31_2026_13_52_01\\data_ingestion\\feature_store')
+[ 2026-03-31 13:52:10,474 ] root - INFO - Got the data from URL
+[ 2026-03-31 13:52:10,474 ] root - INFO - Exited the start_data_ingestion method of TrainPipeline class
