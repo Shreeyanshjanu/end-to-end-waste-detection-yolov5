@@ -1,4 +1,4 @@
 from wasteDetection.pipeline.training_pipeline import TrainPipeline
 
-obj = TrainPipeline()
-obj.run_pipeline()
+if __name__ == "__main__":
+    TrainPipeline().run_pipeline()

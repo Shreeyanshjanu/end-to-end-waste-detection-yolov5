@@ -7,3 +7,9 @@ __pycache__/
 *.pyc
 .env
 ai_env/
+.venv/
+log/
+*.egg-info/
+.streamlit/secrets.toml
+!models/best.pt
+!models/waste.onnx

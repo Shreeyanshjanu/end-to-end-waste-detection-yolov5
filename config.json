@@ -1,0 +1,11 @@
+{
+  "model_path": "models/best.pt",
+  "default_points": 2,
+  "waste_points": {
+    "plastic"   : 10,
+    "metal"     : 15,
+    "glass"     : 12,
+    "paper"     :  8,
+    "cardboard" :  8
+  }
+}
