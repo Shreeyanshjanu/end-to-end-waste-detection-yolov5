@@ -16,7 +16,7 @@ tags:
 
 # Smart Waste Scanner
 
-Scan a photo of one waste item, see its predicted material and confidence, and track points in your browser session. Run it locally with Python or deploy it to a CPU-based Hugging Face Docker Space. No Flutter build, separate FastAPI server, external database, dataset download or API key is required for inference.
+Scan a photo of one waste item, see its predicted material and confidence, and track points in your browser session. Choose native Gradio or Streamlit with Docker on Hugging Face Spaces. Both apps use the same Python inference code and weights. Neither needs a Flutter build, separate FastAPI server, external database, dataset download or API key for inference.
 
 **Try it:** Select **Food tin** and press **Scan waste**. The bundled model should return **Metal** and add **15 points**. Open **Scan history** to download your results as CSV.
 
@@ -33,7 +33,22 @@ The [YOLOv5 project](https://github.com/Shreeyanshjanu/end-to-end-waste-detectio
 
 The classifier is the mobile backend's checkpoint, not a renamed YOLOv5 detector. The Python path retains `YOLO.predict`, `probs.top1`, `probs.top1conf` and the original point mapping. The checkpoint and `config.json` came from the companion project at commit `5d89ae36b087a06cff3173bac6424628b0874516`. The app verifies the checkpoint's SHA-256 before loading it.
 
-## Deploy to Hugging Face Spaces
+## Deploy with Gradio (no Docker)
+
+From the full GitHub checkout, run **`python package_space.py --sdk gradio`**. Extract `Smart-Waste-Gradio.zip`, create a [Gradio Space](https://huggingface.co/new-space) on CPU Basic and upload the extracted contents to its root. Do not upload the ZIP itself or the repository's Docker README.
+
+The package uses `gradio_app.py` as its entry point. It renames `README-gradio.md` to `README.md` and `requirements-gradio.txt` to `requirements.txt` so Hugging Face selects Gradio instead of Docker. See the [Gradio deployment guide](README-gradio.md) for the exact files and settings.
+
+To run from a full checkout in a Python 3.12 virtual environment:
+
+```bash
+python -m pip install -r requirements-gradio.txt
+python gradio_app.py
+```
+
+To run from the **extracted Gradio ZIP**, install `requirements.txt` instead. The Streamlit-only ZIP does not contain the Gradio app.
+
+## Deploy with Streamlit (Docker)
 
 Hugging Face [recommends Docker for Streamlit](https://huggingface.co/docs/hub/spaces-sdks-streamlit). The [Docker Space configuration](https://huggingface.co/docs/hub/spaces-sdks-docker) at the top of this file and the Dockerfile both use port **7860**. Keep the YAML block at the very start of the README.
 
@@ -127,6 +142,8 @@ The full GitHub repository retains the original Python package, notebooks, flowc
 
 | Path | Purpose |
 |---|---|
+| `gradio_app.py`, `README-gradio.md` | Native Gradio UI and its Hugging Face configuration |
+| `requirements-inference.txt` | CPU inference dependencies shared by both apps |
 | `app.py`, `.streamlit/config.toml` | Streamlit UI, camera, uploads, session history and CSV |
 | `wasteDetection/inference.py` | Image checks, CPU classifier, checkpoint verification and scoring |
 | `wasteDetection/detector.py` | Optional YOLOv5 ONNX inference and box drawing |

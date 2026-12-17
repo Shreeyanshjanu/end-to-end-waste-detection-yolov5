@@ -1,4 +1,4 @@
-"""Python inference shared by the Streamlit UI and offline checks."""
+"""Python inference shared by the Gradio and Streamlit apps and offline checks."""
 
 from dataclasses import dataclass
 from hashlib import sha256
