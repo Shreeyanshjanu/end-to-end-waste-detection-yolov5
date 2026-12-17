@@ -8,6 +8,7 @@ from pathlib import Path
 from threading import Lock
 
 from PIL import Image, ImageOps
+from PIL.Image import open as open_image
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "config.json").read_text())
@@ -26,11 +27,12 @@ def read_photo(data: bytes) -> Image.Image:
     if len(data) > 10 * 1024 * 1024:
         raise ValueError("Choose an image under 10 MB.")
     try:
-        with Image.open(BytesIO(data), formats=("JPEG", "PNG", "WEBP")) as image:
+        # Keep Pillow's decoder: Ultralytics patches Image.open to try extra codecs.
+        with open_image(BytesIO(data), formats=("JPEG", "PNG", "WEBP")) as image:
             if image.width * image.height > 20_000_000:
                 raise ValueError("Choose a smaller photo (up to 20 megapixels).")
             return ImageOps.exif_transpose(image).convert("RGB")
-    except (OSError, SyntaxError, Image.DecompressionBombError) as exc:
+    except (OSError, SyntaxError, ImportError, Image.DecompressionBombError) as exc:
         raise ValueError("Cannot read this image. Try another JPG, PNG or WebP.") from exc
 
 
