@@ -2,6 +2,7 @@
 !app.py
 !config.json
 !requirements.txt
+!requirements-inference.txt
 !.streamlit/
 !.streamlit/config.toml
 !examples/

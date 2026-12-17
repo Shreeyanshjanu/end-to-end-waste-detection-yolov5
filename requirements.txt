@@ -1,12 +1,2 @@
-# CPU wheels for Linux x86_64 (including Spaces) and Windows.
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.7.1+cpu ; platform_system != "Darwin" and platform_machine != "aarch64"
-torchvision==0.22.1+cpu ; platform_system != "Darwin" and platform_machine != "aarch64"
-torch==2.7.1 ; platform_system == "Darwin" or platform_machine == "aarch64"
-torchvision==0.22.1 ; platform_system == "Darwin" or platform_machine == "aarch64"
-ultralytics-opencv-headless==8.4.40
-opencv-python-headless==4.12.0.88
+-r requirements-inference.txt
 streamlit==1.55.0
-numpy==2.2.6
-pillow==12.1.1
-onnxruntime==1.24.3

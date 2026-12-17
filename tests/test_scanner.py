@@ -1,4 +1,5 @@
 import unittest
+from importlib.util import find_spec
 from io import BytesIO
 
 import numpy as np
@@ -57,6 +58,7 @@ class ScannerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             decode(np.zeros((1, 10, 85)), (0, 0, 1, 1), (416, 416))
 
+    @unittest.skipUnless(find_spec("streamlit"), "Install the Streamlit requirements for this test")
     def test_streamlit_session(self):
         from streamlit.testing.v1 import AppTest
 
