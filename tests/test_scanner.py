@@ -56,3 +56,16 @@ class ScannerTests(unittest.TestCase):
         self.assertEqual(decode(np.zeros((1, 10, 18)), (0, 0, 1, 1), (416, 416)), [])
         with self.assertRaises(ValueError):
             decode(np.zeros((1, 10, 85)), (0, 0, 1, 1), (416, 416))
+
+    def test_streamlit_session(self):
+        from streamlit.testing.v1 import AppTest
+
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+        self.assertFalse(app.exception)
+        next(b for b in app.button if b.label == "Scan waste").click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.session_state.history[0]["Points"], 15)
+        app.run()
+        self.assertEqual(len(app.session_state.history), 1)
+        next(b for b in app.button if b.label == "Clear session").click().run()
+        self.assertFalse(app.session_state.history)

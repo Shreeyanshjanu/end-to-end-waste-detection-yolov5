@@ -9,7 +9,11 @@ WORKDIR /home/user/app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && pip check
 
-COPY --chown=user:user . .
+COPY --chown=user:user app.py config.json ./
+COPY --chown=user:user wasteDetection/__init__.py wasteDetection/inference.py wasteDetection/detector.py ./wasteDetection/
+COPY --chown=user:user models/ ./models/
+COPY --chown=user:user examples/ ./examples/
+COPY --chown=user:user .streamlit/config.toml ./.streamlit/
 USER user
 RUN python -c "from wasteDetection.inference import Classifier; Classifier()"
 EXPOSE 7860

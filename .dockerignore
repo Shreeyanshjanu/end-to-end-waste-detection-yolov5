@@ -5,8 +5,10 @@
 !.streamlit/
 !.streamlit/config.toml
 !examples/
+examples/*
 !examples/*.png
 !models/
+models/*
 !models/best.pt
 !models/waste.onnx
 !wasteDetection/
